@@ -54,6 +54,16 @@ public class ComprarProdutoTest {
         productsPage.acessarCarrinho();
         Assertions.assertEquals(4, cartPage.contarProdutosNoCarrinho());
 
+        // validar os nomes/preços antes de adicionar ao carrinho:
+        Assertions.assertEquals("Sauce Labs Backpack", productsPage.obterNomeProdutoNaPosicao(0));
+        Assertions.assertEquals("$29.99", productsPage.obterPrecoProdutoNaPosicao(0));
+        Assertions.assertEquals("Sauce Labs Bolt T-Shirt", productsPage.obterNomeProdutoNaPosicao(1));
+        Assertions.assertEquals("$15.99", productsPage.obterPrecoProdutoNaPosicao(1));
+        Assertions.assertEquals("Sauce Labs Bike Light", productsPage.obterNomeProdutoNaPosicao(2));
+        Assertions.assertEquals("$9.99", productsPage.obterPrecoProdutoNaPosicao(2));
+        Assertions.assertEquals("Sauce Labs Fleece Jacket", productsPage.obterNomeProdutoNaPosicao(3));
+        Assertions.assertEquals("$49.99", productsPage.obterPrecoProdutoNaPosicao(3));
+
         // Inicia checkout
         cartPage.clicarEmCheckout();
         checkoutPage.preencherDados("Teste", "Usuario", "12345");
